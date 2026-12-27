@@ -45,6 +45,7 @@
 ## [Unreleased]
 ### Added
 - Options `square` (4:3) and `widescreen` (16:9) to choose the shape of the slides
+- Type `aula`, with its own title slide, blocks for objectives, exercises and solutions that can be hidden, and the example `aula.tex`
 - Beamer options (`aspectratio=169`, `12pt`, `handout`, ...) can be given in `\documentclass`
 - `\emph` and `\example` accept overlays, such as `\emph<2>{...}`
 

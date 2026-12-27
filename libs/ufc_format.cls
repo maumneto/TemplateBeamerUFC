@@ -15,6 +15,9 @@
 % shape of the slides: square (4:3, default) or widescreen (16:9)
 \DeclareOption{square}{\PassOptionsToClass{aspectratio=43}{beamer}}
 \DeclareOption{widescreen}{\PassOptionsToClass{aspectratio=169}{beamer}}
+% type of the presentation: each one is defined in libs/ufc_<type>.tex
+\newcommand{\ufc@type}{}
+\DeclareOption{aula}{\renewcommand{\ufc@type}{aula}}
 \DeclareOption*{\PassOptionsToClass{\CurrentOption}{beamer}}
 \ProcessOptions\relax
 \LoadClass{beamer}
@@ -80,6 +83,21 @@
 \setbeamerfont{title}{size=\huge, series=\bfseries}
 \setbeamerfont{subtitle}{size=\large, series=\mdseries}
 
+% fields of the title slide that belong to a type of presentation
+% \ufc@newfield{name} creates the command \name{value}
+\newcommand{\ufc@newfield}[1]{%
+  \@namedef{ufc@#1}{}%
+  \long\@namedef{#1}##1{\@namedef{ufc@#1}{##1}}%
+}
+% \ufc@field{Label}{name} prints the field, unless it is empty
+\newcommand{\ufc@field}[2]{%
+  \expandafter\ifx\csname ufc@#2\endcsname\@empty\else
+    {\small\textbf{#1:} \@nameuse{ufc@#2}\par}%
+  \fi
+}
+% shown between the author and the institute, redefined by each type
+\newcommand{\ufc@titlefields}{}
+
 % blue panel with the title, which grows with it, and the other fields below
 \newsavebox{\ufc@titlebox}
 \newlength{\ufc@panelheight}
@@ -107,6 +125,7 @@
         \raggedright
         {\usebeamerfont{author}\bfseries\insertauthor\par}
         \vskip0.15cm
+        \ufc@titlefields
         {\usebeamerfont{institute}\insertinstitute\par}
         \vskip0.25cm
         {\usebeamerfont{date}\insertdate\par}
@@ -269,3 +288,8 @@
 \newcommand{\email}[1]{
     \texttt{\href{mailto:#1}{#1}}%
 }
+
+% commands of the chosen type. Without a type nothing is loaded.
+\ifx\ufc@type\@empty\else
+  \input{libs/ufc_\ufc@type.tex}
+\fi

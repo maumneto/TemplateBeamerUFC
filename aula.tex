@@ -1,0 +1,78 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Example of a class. The other resources of the template are in document.tex   %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% square -> 4:3, widescreen -> 16:9
+\documentclass[aula, square]{libs/ufc_format}
+\input{libs/preamble.tex}
+\bibliography{references.bib}
+
+% Remove the % of the next line to hide the solutions (version for the students)
+% \ocultarsolucoes
+
+\title[Título da Aula]{Título da Aula}
+\subtitle{Aula 1}
+\author{Nome do Professor}
+\disciplina{Nome da Disciplina}
+\semestre{2027.1}
+\institute[UFC]{Nome do Departamento\\ Universidade Federal do Ceará}
+\date{\today}
+
+\begin{document}
+\input{libs/code_style}
+
+\begin{frame}[plain]{}
+    \maketitle
+\end{frame}
+
+\begin{frame}{Sumário}
+    \tableofcontents
+\end{frame}
+
+\section{Introdução}
+\begin{frame}{Objetivos da Aula}
+    \begin{objetivos}
+        \begin{itemize}
+            \item Primeiro objetivo
+            \item Segundo objetivo
+            \item Terceiro objetivo
+        \end{itemize}
+    \end{objetivos}
+\end{frame}
+
+\section{Conteúdo}
+\begin{frame}{Conteúdo}
+    Apresente aqui o conteúdo da aula \cite{Template_Beamer_UFC}.
+\end{frame}
+
+\section{Exercícios}
+\begin{frame}{Exercício}
+    \begin{exercicio}
+        Quanto é a soma dos números inteiros de 1 a 100?
+    \end{exercicio}
+
+    % <2-> shows the solution only after the next click
+    \begin{solucao}<2->
+        \[ \frac{100 \cdot (100 + 1)}{2} = 5050 \]
+    \end{solucao}
+\end{frame}
+
+% [fragile] is required by the codes written in the slide
+\begin{frame}[fragile]{Exercício com Código}
+    \begin{exercicio}
+        Escreva a mesma soma em Python.
+    \end{exercicio}
+
+    \begin{solucao}<2->
+\begin{lstlisting}[language=Python]
+total = sum(range(1, 101))
+print(total)  # saída: 5050
+\end{lstlisting}
+    \end{solucao}
+\end{frame}
+
+\section*{Referências}
+\begin{frame}[allowframebreaks]{Referências}
+    \printbibliography[heading=none]
+\end{frame}
+
+\end{document}

@@ -59,6 +59,28 @@ Choose the shape in the first line of `document.tex`:
 
 Other Beamer options can be used together, such as `[widescreen, 12pt]` or `[widescreen, handout]`.
 
+### Type of the presentation
+
+Choose the type together with the shape. Each type has an example file, ready to be filled in. Without a type, the template works as in `document.tex`.
+
+| Type | Example | Title slide |
+| --- | --- | --- |
+| `aula` | `aula.tex` | `\disciplina{}`, `\semestre{}` |
+
+```tex
+\documentclass[aula, widescreen]{libs/ufc_format}
+```
+
+The type `aula` also has these blocks, which accept overlays such as `<2->`:
+
+```tex
+\begin{objetivos} ... \end{objetivos}
+\begin{exercicio} ... \end{exercicio}
+\begin{solucao}<2-> ... \end{solucao}
+```
+
+Use `\ocultarsolucoes` before `\begin{document}` to hide all the solutions, for example in the version for the students.
+
 ### Blocks
 
 - Default Block

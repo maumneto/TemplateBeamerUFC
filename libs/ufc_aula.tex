@@ -1,0 +1,35 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Type "aula": loaded by ufc_format.cls with \documentclass[aula]              %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% title slide (the teacher is the \author)
+\ufc@newfield{disciplina}
+\ufc@newfield{semestre}
+\renewcommand{\ufc@titlefields}{%
+  \ufc@field{Disciplina}{disciplina}%
+  \ufc@field{Semestre}{semestre}%
+  \vskip0.15cm
+}
+
+% blocks, which accept overlays, such as \begin{solucao}<2->
+\newenvironment<>{objetivos}{\begin{block}#1{Objetivos}}{\end{block}}
+\newenvironment<>{exercicio}{\begin{block}#1{Exercício}}{\end{block}}
+
+% \ocultarsolucoes in the preamble hides every solution
+\newif\ifufc@hidesolutions
+\newcommand{\ocultarsolucoes}{\ufc@hidesolutionstrue}
+\newsavebox{\ufc@solutionbox}
+% The hidden solution goes to a box that is never printed, so that it can have codes
+\newenvironment<>{solucao}{%
+  \ifufc@hidesolutions
+    \lrbox{\ufc@solutionbox}\minipage{\textwidth}%
+  \else
+    \begin{exampleblock}#1{Solução}%
+  \fi
+}{%
+  \ifufc@hidesolutions
+    \endminipage\endlrbox
+  \else
+    \end{exampleblock}%
+  \fi
+}
