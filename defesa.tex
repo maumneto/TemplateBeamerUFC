@@ -1,0 +1,92 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Example of a defense (TCC, master's or doctorate).                           %%
+%% The other resources of the template are in document.tex                       %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% square -> 4:3, widescreen -> 16:9
+\documentclass[defesa, square]{libs/ufc_format}
+\input{libs/preamble.tex}
+\bibliography{references.bib}
+
+\title[Título Curto]{Título do Trabalho}
+% Trabalho de Conclusão de Curso, Dissertação de Mestrado or Tese de Doutorado
+\subtitle{Dissertação de Mestrado}
+\author{Nome do Estudante}
+\orientador{Nome do Orientador}
+% program (or undergraduate course, for a TCC)
+\programa{Nome do Programa de Pós-Graduação}
+% one member in each line (with 12pt, five members and a long title do not fit:
+% keep the default font size in this case)
+\banca{%
+    Nome do Orientador (UFC)\\
+    Nome do Membro Interno (UFC)\\
+    Nome do Membro Externo (IES)}
+\institute[UFC]{Universidade Federal do Ceará}
+\date{\today}
+
+\begin{document}
+\input{libs/code_style}
+
+\begin{frame}[plain]{}
+    \maketitle
+\end{frame}
+
+\begin{frame}{Sumário}
+    \tableofcontents
+\end{frame}
+
+\section{Introdução}
+\begin{frame}{Introdução}
+    \begin{itemize}
+        \item Contexto do trabalho
+        \item Problema de pesquisa
+        \item Justificativa
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Objetivos}
+    \begin{block}{Objetivo Geral}
+        Descreva aqui o objetivo geral.
+    \end{block}
+
+    \begin{block}{Objetivos Específicos}
+        \begin{itemize}
+            \item Primeiro objetivo específico
+            \item Segundo objetivo específico
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\section{Fundamentação Teórica}
+\begin{frame}{Fundamentação Teórica}
+    Apresente aqui os conceitos e os trabalhos relacionados \cite{Template_Beamer_UFC}.
+\end{frame}
+
+\section{Metodologia}
+\begin{frame}{Metodologia}
+    \begin{enumerate}
+        \item Primeira etapa
+        \item Segunda etapa
+        \item Terceira etapa
+    \end{enumerate}
+\end{frame}
+
+\section{Resultados}
+\begin{frame}{Resultados}
+    Apresente aqui os resultados e a discussão.
+\end{frame}
+
+\section{Conclusão}
+\begin{frame}{Conclusão}
+    \begin{itemize}
+        \item Contribuições
+        \item Limitações
+        \item Trabalhos futuros
+    \end{itemize}
+\end{frame}
+
+\section*{Referências}
+\begin{frame}[allowframebreaks]{Referências}
+    \printbibliography[heading=none]
+\end{frame}
+
+\end{document}

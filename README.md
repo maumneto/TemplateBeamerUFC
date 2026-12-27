@@ -67,6 +67,7 @@ Choose the type together with the shape. Each type has an example file, ready to
 | --- | --- | --- |
 | `aula` | `aula.tex` | `\disciplina{}`, `\semestre{}` |
 | `seminario` | `seminario.tex` | `\disciplina{}`, `\professor{}`, and the members of the group in `\author{}` |
+| `defesa` | `defesa.tex` | `\orientador{}`, `\programa{}`, `\banca{}` (one member in each line, separated by `\\`) |
 
 ```tex
 \documentclass[aula, widescreen]{libs/ufc_format}

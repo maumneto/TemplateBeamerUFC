@@ -19,6 +19,7 @@
 \newcommand{\ufc@type}{}
 \DeclareOption{aula}{\renewcommand{\ufc@type}{aula}}
 \DeclareOption{seminario}{\renewcommand{\ufc@type}{seminario}}
+\DeclareOption{defesa}{\renewcommand{\ufc@type}{defesa}}
 \DeclareOption*{\PassOptionsToClass{\CurrentOption}{beamer}}
 \ProcessOptions\relax
 \LoadClass{beamer}
@@ -90,14 +91,24 @@
   \@namedef{ufc@#1}{}%
   \long\@namedef{#1}##1{\@namedef{ufc@#1}{##1}}%
 }
+\setbeamerfont{title field}{size=\small}
 % \ufc@field{Label}{name} prints the field, unless it is empty
 \newcommand{\ufc@field}[2]{%
   \expandafter\ifx\csname ufc@#2\endcsname\@empty\else
-    {\small\textbf{#1:} \@nameuse{ufc@#2}\par}%
+    {\usebeamerfont{title field}\textbf{#1:} \@nameuse{ufc@#2}\par}%
   \fi
 }
 % shown between the author and the institute, redefined by each type
 \newcommand{\ufc@titlefields}{}
+% everything below the blue panel
+\newcommand{\ufc@titlebody}{%
+  {\usebeamerfont{author}\bfseries\insertauthor\par}
+  \vskip0.15cm
+  \ufc@titlefields
+  {\usebeamerfont{institute}\insertinstitute\par}
+  \vskip0.25cm
+  {\usebeamerfont{date}\insertdate\par}
+}
 
 % blue panel with the title, which grows with it, and the other fields below
 \newsavebox{\ufc@titlebox}
@@ -124,12 +135,7 @@
     \node[anchor=north west] at ([xshift=\beamer@leftmargin, yshift=-0.6cm-\ufc@panelheight]current page.north west)
       {\begin{minipage}{\textwidth}
         \raggedright
-        {\usebeamerfont{author}\bfseries\insertauthor\par}
-        \vskip0.15cm
-        \ufc@titlefields
-        {\usebeamerfont{institute}\insertinstitute\par}
-        \vskip0.25cm
-        {\usebeamerfont{date}\insertdate\par}
+        \ufc@titlebody
       \end{minipage}};
     \node[anchor=south east] at ([xshift=-\beamer@rightmargin, yshift=0.6cm]current page.south east)
       {\inserttitlegraphic};

@@ -1,0 +1,32 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Type "defesa": loaded by ufc_format.cls with \documentclass[defesa]          %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% smaller fonts, since the titles of theses are long and the committee can have five members
+\setbeamerfont{title}{size=\Large}
+\setbeamerfont{title field}{size=\footnotesize}
+
+% title slide (the student is the \author)
+\ufc@newfield{orientador}
+\ufc@newfield{programa}
+\ufc@newfield{banca}
+\renewcommand{\ufc@titlefields}{%
+  \ufc@field{Orientador(a)}{orientador}%
+  \ufc@field{Programa}{programa}%
+  \vskip0.15cm
+}
+
+% the committee goes to a second column, above the signature of the university
+\let\ufc@defaulttitlebody\ufc@titlebody
+\renewcommand{\ufc@titlebody}{%
+  \begin{minipage}[t]{0.5\textwidth}
+    \raggedright
+    \ufc@defaulttitlebody
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.46\textwidth}
+    \raggedright
+    \ifx\ufc@banca\@empty\else
+      {\usebeamerfont{title field}\textbf{Banca Examinadora}\\ \ufc@banca\par}%
+    \fi
+  \end{minipage}%
+}
