@@ -41,6 +41,13 @@ This template can be useful for the Federal University of Ceará (UFC) professor
 
 Some tips for using this template
 
+### Overleaf
+
+The free plan of Overleaf stops the compilation after [10 seconds](https://docs.overleaf.com/getting-started/free-and-premium-plans/plan-limits). To stay within the limit:
+
+- Upload the whole template, including the file `latexmkrc`, which must stay in the root folder of the project. It avoids repeated compilations.
+- Use images with the size in which they appear in the slides. Prefer JPG for photos and PDF for diagrams, since large PNG files are slow.
+
 ### Shape of the slides
 
 Choose the shape in the first line of `document.tex`:
