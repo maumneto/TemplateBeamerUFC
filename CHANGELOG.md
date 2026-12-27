@@ -47,6 +47,9 @@
 - Beamer options (`aspectratio=169`, `12pt`, `handout`, ...) can be given in `\documentclass`
 - `\emph` and `\example` accept overlays, such as `\emph<2>{...}`
 
+### Changed
+- Color palette extracted from the UFC coat of arms, also used in the codes
+
 ### Fixed
 - Logo position in the footer in any aspect ratio
 - Accented characters in codes (`listings`) with pdfLaTeX

@@ -43,13 +43,14 @@
 \RequirePackage{beamerbaseoptions}
 
 
-% colors
-\definecolor{blue_theme}{RGB}{0, 83, 134}
-\definecolor{yellow}{RGB}{206, 177, 68}
+% colors taken from the UFC coat of arms (brasao1_horizontal_cor), see also
+% https://secom.ufc.br/pt/identidade-visual-da-ufc/
+\definecolor{blue_theme}{RGB}{0, 94, 149}  % shield
+\definecolor{yellow}{RGB}{226, 191, 63}    % band and torches
 \definecolor{black}{RGB}{0, 0, 0}
 \definecolor{white}{RGB}{255, 255, 255}
-\definecolor{red}{RGB}{215, 0, 0}
-\definecolor{green_ufc}{RGB}{0, 146, 62}
+\definecolor{red}{RGB}{206, 48, 24}        % flames, darkened to be readable over white
+\definecolor{green_ufc}{RGB}{0, 143, 54}   % carnauba leaves
 % dark blue for texts over the yellow background
 \colorlet{dark_blue}{blue_theme!40!black}
 
@@ -153,11 +154,11 @@
 % %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % determine some color for the text
 \setbeamercolor*{normal text}{fg=black,bg=white}
-\setbeamercolor*{example text}{fg=yellow}
+\setbeamercolor*{example text}{fg=green_ufc}
 \setbeamercolor*{alerted text}{fg=red}
 \setbeamercolor{itemize item}{fg=blue_theme!70}
 \setbeamercolor{enumerate item}{fg=black!70}
-\setbeamercolor{success}{fg=green}
+\setbeamercolor{success}{fg=green_ufc}
 
 % create the alert box
 \newcommand{\alertbox}[1]{

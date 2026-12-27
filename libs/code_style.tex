@@ -3,19 +3,20 @@
 %% The package used is listings, but it possible to used others.                 %%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-% color used in the code style
-\definecolor{codegreen}{rgb}{0,0.6,0}
-\definecolor{codegray}{rgb}{0.5,0.5,0.5}
-\definecolor{codepurple}{rgb}{0.58,0,0.82}
-\definecolor{codebackground}{rgb}{0.95,0.95,0.92}
+% color used in the code style (from the UFC palette, see ufc_format.cls)
+\colorlet{codecomment}{black!60}
+\colorlet{codenumber}{black!50}
+\colorlet{codekeyword}{blue_theme}
+\colorlet{codestring}{green_ufc!85!black}
+\colorlet{codebackground}{blue_theme!5}
 
 % style of the code!
 \lstdefinestyle{codestyle}{
     backgroundcolor=\color{codebackground},   
-    commentstyle=\color{codegreen},
-    keywordstyle=\color{magenta},
-    numberstyle=\tiny\color{codegray},
-    stringstyle=\color{codepurple},
+    commentstyle=\color{codecomment}\itshape,
+    keywordstyle=\color{codekeyword}\bfseries,
+    numberstyle=\tiny\color{codenumber},
+    stringstyle=\color{codestring},
     basicstyle=\ttfamily\footnotesize,
     frame=single,
     breakatwhitespace=false,         
