@@ -31,6 +31,8 @@
 \usepackage[backend=biber, style=numeric, sorting=none]{biblatex}
 % Titles of the references in italic, for the same reason
 \AtBeginBibliography{\let\emph\textit}
+% Without the .run.xml, which only causes one more compilation by latexmk
+\cslet{lrq@writeout}\relax
 % Package to facilities quotations
 \usepackage{csquotes}
 % Package to use multicols
