@@ -27,9 +27,10 @@
 
 %% Putting the background image in the frames
 % opacity: 0 hides the image and 1 shows it as in the file
+% (a PDF, since LaTeX decodes a transparent PNG again in every compilation)
 \newcommand{\backgroundopacity}{0.35}
 \usebackgroundtemplate{\tikz\node[inner sep=0pt, opacity=\backgroundopacity]
-  {\includegraphics[width=1.7\paperwidth]{libs/logoUFCbackground.png}};}
+  {\includegraphics[width=1.7\paperwidth]{libs/logoUFCbackground.pdf}};}
 % The footer and the title slide show the official signature
 \logo{\includegraphics[height=0.55cm]{libs/emblemufc.pdf}}
 \titlegraphic{\includegraphics[height=1.1cm]{libs/emblemufc.pdf}}
