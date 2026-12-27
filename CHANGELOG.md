@@ -51,6 +51,9 @@
 ### Changed
 - Color palette extracted from the UFC coat of arms, also used in the codes
 - The background image is lighter, and `\backgroundopacity` sets its opacity
+- New flat design: title slide, slide titles, footer with progress bar, blocks, boxes and codes
+- Fira Sans and Fira Mono fonts when they are installed, otherwise Helvetica
+- The section is shown above the slide title, in place of the navigation bar
 
 ### Fixed
 - Logo position in the footer in any aspect ratio

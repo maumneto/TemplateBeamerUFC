@@ -24,11 +24,9 @@
 \newcommand{\backgroundopacity}{0.35}
 \usebackgroundtemplate{\tikz\node[inner sep=0pt, opacity=\backgroundopacity]
   {\includegraphics[width=1.7\paperwidth]{libs/logoUFCbackground.png}};}
-% The logo is placed from the right margin (0.1cm), so the space after it depends on
-% the paper width. This keeps it in the left corner in any aspect ratio.
-\newsavebox{\ufc@logobox}
-\AtBeginDocument{\sbox{\ufc@logobox}{\includegraphics[scale=0.1]{libs/emblemufc.pdf}}}
-\logo{\usebox{\ufc@logobox}\hspace{\dimexpr\paperwidth-\wd\ufc@logobox-0.1cm-3.7pt\relax}}
+% The footer and the title slide show the official signature
+\logo{\includegraphics[height=0.55cm]{libs/emblemufc.pdf}}
+\titlegraphic{\includegraphics[height=1.1cm]{libs/emblemufc.pdf}}
 
 %% Packages Used
 \RequirePackage[utf8]{inputenc}
@@ -37,10 +35,13 @@
 \RequirePackage{hyperref}
 \RequirePackage{microtype}
 \RequirePackage[T1]{fontenc}
-\RequirePackage{helvet}
+% Fira when it is installed (TeX Live full, Overleaf), otherwise Helvetica
+\IfFileExists{FiraSans.sty}{\RequirePackage[lining]{FiraSans}}{\RequirePackage{helvet}}
+\IfFileExists{FiraMono.sty}{\RequirePackage[lining, scale=0.9]{FiraMono}}{}
 \RequirePackage{pdfpages}
 \RequirePackage{tikz}
 \RequirePackage{tcolorbox}
+\tcbuselibrary{skins}
 \RequirePackage{array}
 \RequirePackage{colortbl}
 \RequirePackage{graphicx}
@@ -58,8 +59,6 @@
 \definecolor{white}{RGB}{255, 255, 255}
 \definecolor{red}{RGB}{206, 48, 24}        % flames, darkened to be readable over white
 \definecolor{green_ufc}{RGB}{0, 143, 54}   % carnauba leaves
-% dark blue for texts over the yellow background
-\colorlet{dark_blue}{blue_theme!40!black}
 
 % style of the blocks ufc
 \beamerboxesdeclarecolorscheme{blockUFC}{blue_theme}{white}
@@ -69,41 +68,100 @@
 
 \usecolortheme[named=blue_theme]{structure}
 
-\useinnertheme{rectangles}
-\useoutertheme[subsection=false]{miniframes}
 \setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{sidebar right}{} % the logo is in the footer
+\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{section in toc}[sections numbered]
+\setbeamerfont{section in toc}{series=\bfseries}
 
+%% ---------- title slide -----------------------
+\setbeamercolor{title}{fg=white, bg=blue_theme}
+\setbeamercolor{subtitle}{fg=white}
+\setbeamerfont{title}{size=\huge, series=\bfseries}
+\setbeamerfont{subtitle}{size=\large, series=\mdseries}
 
-\setbeamercolor{section in head/foot}{bg=blue_theme, fg=white}
-\setbeamercolor{subsection in head/foot}{bg=yellow, fg=dark_blue}
-\setbeamercolor{institute in head/foot}{bg=blue_theme, fg=white}
-\setbeamerfont{block title}{size={}}
+% blue panel with the title, which grows with it, and the other fields below
+\newsavebox{\ufc@titlebox}
+\newlength{\ufc@panelheight}
+\setbeamertemplate{title page}{%
+  \begin{lrbox}{\ufc@titlebox}%
+    \begin{minipage}{\textwidth}
+      \raggedright
+      {\usebeamerfont{title}\usebeamercolor[fg]{title}\inserttitle\par}
+      \ifx\insertsubtitle\@empty\else
+        \vskip0.2cm
+        {\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\insertsubtitle\par}
+      \fi
+    \end{minipage}%
+  \end{lrbox}%
+  \setlength{\ufc@panelheight}{\dimexpr\ht\ufc@titlebox+\dp\ufc@titlebox+1.6cm\relax}%
+  \ifdim\ufc@panelheight<0.45\paperheight \setlength{\ufc@panelheight}{0.45\paperheight}\fi
+  \usebeamercolor{title}%
+  \begin{tikzpicture}[remember picture, overlay, inner sep=0pt]
+    \fill[title.bg] (current page.north west) rectangle ([yshift=-\ufc@panelheight]current page.north east);
+    \fill[yellow] ([yshift=-\ufc@panelheight]current page.north west) rectangle ++(\paperwidth, -0.08cm);
+    \node[anchor=south west] at ([xshift=\beamer@leftmargin, yshift=0.6cm-\ufc@panelheight]current page.north west)
+      {\usebox{\ufc@titlebox}};
+    \node[anchor=north west] at ([xshift=\beamer@leftmargin, yshift=-0.6cm-\ufc@panelheight]current page.north west)
+      {\begin{minipage}{\textwidth}
+        \raggedright
+        {\usebeamerfont{author}\bfseries\insertauthor\par}
+        \vskip0.15cm
+        {\usebeamerfont{institute}\insertinstitute\par}
+        \vskip0.25cm
+        {\usebeamerfont{date}\insertdate\par}
+      \end{minipage}};
+    \node[anchor=south east] at ([xshift=-\beamer@rightmargin, yshift=0.6cm]current page.south east)
+      {\inserttitlegraphic};
+  \end{tikzpicture}%
+}
 
-
-%% ---------- bottom fields ---------------------
-\setbeamercolor{author in head/foot}{bg=blue_theme, fg=white}
-\setbeamercolor{title in head/foot}{bg=yellow, fg=dark_blue}
-\setbeamercolor{date in head/foot}{bg=blue_theme, fg=white}
-
-% footer style
-\defbeamertemplate*{footline}{infolines theme}
-{
-  \leavevmode%
-  \hbox{%
- 
-  \begin{beamercolorbox}[wd=.333333\paperwidth,ht=2.25ex,dp=1ex,center]{author in head/foot}%
-    \usebeamerfont{author in head/foot}\insertshortauthor~~\insertshortinstitute
+%% ---------- top of the slides -----------------
+\setbeamercolor{section in head/foot}{fg=black!60}
+\setbeamerfont{section in head/foot}{size=\scriptsize}
+\setbeamertemplate{headline}{%
+  \begin{beamercolorbox}[wd=\paperwidth, ht=0.45cm, dp=0.1cm, leftskip=\beamer@leftmargin]{section in head/foot}%
+    \usebeamerfont{section in head/foot}\strut\insertsectionhead
   \end{beamercolorbox}%
- 
-  \begin{beamercolorbox}[wd=.333333\paperwidth,ht=2.25ex,dp=1ex,center]{title in head/foot} \insertshorttitle
-    \usebeamerfont{title in head/foot}
+}
+
+\setbeamercolor{frametitle}{fg=blue_theme}
+\setbeamerfont{frametitle}{size=\Large, series=\bfseries}
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth, leftskip=\beamer@leftmargin, rightskip=\beamer@rightmargin plus 1fil]{frametitle}%
+    \usebeamerfont{frametitle}\strut\insertframetitle\strut\par
+    \ifx\insertframesubtitle\@empty\else
+      {\usebeamerfont{framesubtitle}\usebeamercolor[fg]{framesubtitle}\insertframesubtitle\strut\par}%
+    \fi
+    \nointerlineskip\vskip0.05cm
+    {\color{yellow}\rule{1.2cm}{0.07cm}}%
   \end{beamercolorbox}%
- 
-  \begin{beamercolorbox}[wd=.333333\paperwidth,ht=2.25ex,dp=1ex,right]{date in head/foot}%
-    \usebeamerfont{date in head/foot}\insertshortdate{}\hspace*{2em}
-    \insertframenumber{} / \inserttotalframenumber\hspace*{2ex} 
-  \end{beamercolorbox}}%
-  \vskip0pt%
+}
+
+%% ---------- bottom of the slides --------------
+\setbeamercolor{footline}{fg=black!60}
+\setbeamerfont{footline}{size=\scriptsize}
+
+% part of the presentation already shown. The total of frames is only known after
+% the first compilation, so the bar is limited to the width of the slide.
+\newcommand{\ufc@progress}{%
+  \ifnum\c@framenumber<\inserttotalframenumber\space
+    \dimexpr\paperwidth*\c@framenumber/\inserttotalframenumber\relax
+  \else
+    \paperwidth
+  \fi
+}
+\setbeamertemplate{footline}{%
+  \begin{beamercolorbox}[wd=\paperwidth, ht=0.62cm, dp=0.2cm, leftskip=\beamer@leftmargin, rightskip=\beamer@rightmargin]{footline}%
+    \usebeamerfont{footline}%
+    \raisebox{-0.1cm}{\insertlogo}\hfill
+    \insertshortauthor\ifx\insertshorttitle\@empty\else\ \textperiodcentered\ \insertshorttitle\fi
+    \hfill
+    {\color{blue_theme}\bfseries\insertframenumber}\,/\,\inserttotalframenumber
+  \end{beamercolorbox}%
+  \nointerlineskip
+  \hbox to\paperwidth{\color{blue_theme}\vrule width\ufc@progress height0.06cm\color{black!10}\leaders\vrule height0.06cm\hfill}%
 }
 \mode
 <all>
@@ -131,19 +189,32 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % create the blocks of the beamer template
 
-%% draw the blocks
-\setbeamertemplate{blocks}[rounded][shadow=true]
-% \setbeamercolor{separation line}{use=structure,bg=structure.fg!50!bg} % color on the top 
+% flat box with a colored bar on the left: \begin{ufcbox}{color}...\end{ufcbox}
+\newtcolorbox{ufcbox}[1]{enhanced, frame hidden, sharp corners, boxrule=0pt,
+  colback=#1!7, borderline west={0.09cm}{0pt}{#1},
+  left=0.3cm, right=0.2cm, top=0.12cm, bottom=0.12cm,
+  before skip=0.25cm, after skip=0.25cm}
 
-% block
+% the color of each block is the bg of its title
 \setbeamercolor*{block title}{fg=white, bg=blue_theme}
-\setbeamercolor*{block body}{fg=black,bg=white}
-% alert block
-\setbeamercolor*{block title alerted}{fg=white,bg=red}
-\setbeamercolor*{block body alerted}{fg=black,bg=white}
-% example block
-\setbeamercolor*{block title example}{fg=white,bg=green_ufc}
-\setbeamercolor*{block body example}{fg=black,bg=white}
+\setbeamercolor*{block title alerted}{fg=white, bg=red}
+\setbeamercolor*{block title example}{fg=white, bg=green_ufc}
+
+% #1: suffix of the beamer color
+\newcommand{\ufc@blockbegin}[1]{%
+  \usebeamercolor{block title#1}%
+  \usebeamercolor*{normal text}% otherwise the lists would use the white fg of the title
+  \begin{ufcbox}{block title#1.bg}%
+    \ifx\insertblocktitle\@empty\else
+      {\usebeamerfont{block title}\bfseries\color{block title#1.bg!85!black}\insertblocktitle\par}\vskip0.08cm
+    \fi
+}
+\setbeamertemplate{block begin}{\ufc@blockbegin{}}
+\setbeamertemplate{block end}{\end{ufcbox}}
+\setbeamertemplate{block alerted begin}{\ufc@blockbegin{ alerted}}
+\setbeamertemplate{block alerted end}{\end{ufcbox}}
+\setbeamertemplate{block example begin}{\ufc@blockbegin{ example}}
+\setbeamertemplate{block example end}{\end{ufcbox}}
 
 
 % creating the environment the block
@@ -164,41 +235,17 @@
 \setbeamercolor*{example text}{fg=green_ufc}
 \setbeamercolor*{alerted text}{fg=red}
 \setbeamercolor{itemize item}{fg=blue_theme!70}
-\setbeamercolor{enumerate item}{fg=black!70}
+\setbeamercolor{enumerate item}{fg=blue_theme}
+\setbeamercolor{bibliography entry author}{fg=black}
+\setbeamercolor{bibliography entry title}{fg=black}
+\setbeamercolor{bibliography entry location}{fg=black}
+\setbeamercolor{bibliography entry note}{fg=black}
 \setbeamercolor{success}{fg=green_ufc}
 
-% create the alert box
-\newcommand{\alertbox}[1]{
-\begin{flushleft}
-\fcolorbox{red}{white}{
-\begin{minipage}{0.9\textwidth}
-#1
-\end{minipage}
-}
-\end{flushleft}
-}
-
-% create the simple box
-\newcommand{\simplebox}[1]{
-\begin{flushleft}
-\fcolorbox{blue_theme}{white}{
-\begin{minipage}{0.9\textwidth}
-#1
-\end{minipage}
-}
-\end{flushleft}
-}
-
-% create the success box
-\newcommand{\successbox}[1]{
-\begin{flushleft}
-\fcolorbox{green_ufc}{white}{
-\begin{minipage}{0.9\textwidth}
-#1
-\end{minipage}
-}
-\end{flushleft}
-}
+% create the alert, the simple and the success boxes
+\newcommand{\alertbox}[1]{\begin{ufcbox}{red}#1\end{ufcbox}}
+\newcommand{\simplebox}[1]{\begin{ufcbox}{blue_theme}#1\end{ufcbox}}
+\newcommand{\successbox}[1]{\begin{ufcbox}{green_ufc}#1\end{ufcbox}}
 
 % create the source of the image
 \newcommand{\source}[1]{
@@ -220,7 +267,5 @@
 
 % 
 \newcommand{\email}[1]{
-    \texttt{
-      \href{mailto:#1}{#1}
-    }
+    \texttt{\href{mailto:#1}{#1}}%
 }

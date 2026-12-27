@@ -47,7 +47,8 @@
 
 %% ---------------------------------------------------------------------------
 % First frame (with tile, subtitle, ...)
-\begin{frame}{}
+% (plain removes the header and the footer)
+\begin{frame}[plain]{}
     \maketitle
 \end{frame}
 
@@ -166,12 +167,12 @@
 % This frame show an example to insert multicolumns
 \section{Multicolunas}
 \begin{frame}{Seção II - Multicolunas}
-    \begin{columns}{}
-        \begin{column}{0.5\textwidth}
+    \begin{columns}[onlytextwidth]
+        \begin{column}{0.47\textwidth}
             \justify
             É possível colocar mais de uma coluna utilizando os comandos de $\backslash$begin\{column\}\{\} e $\backslash$end\{column\}
         \end{column}
-        \begin{column}{0.5\textwidth}
+        \begin{column}{0.47\textwidth}
             \justify
             Porém, o espaçamento deve ser proporcional entre as colunas para que estas colunas não entrem em conflito. O espaçamento é dado pelo segundo argumento do $\backslash$begin.
         \end{column}
@@ -193,14 +194,15 @@
 
 %% ---------------------------------------------------------------------------
 % Reference frames
+\section*{Referências}
 \begin{frame}[allowframebreaks]
     \frametitle{Referências}
-    \printbibliography
+    \printbibliography[heading=none]
 \end{frame}
 
 %% ---------------------------------------------------------------------------
 % Final frame
-\begin{frame}{}
+\begin{frame}[plain]{}
     \centering
     \huge{\textbf{\example{Obrigado(a) pela Atenção!}}}
     

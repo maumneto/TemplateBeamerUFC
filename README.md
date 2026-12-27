@@ -178,12 +178,12 @@ The following example shows how to insert a figure:
 The following example shows how to insert a multi-columns:
 
 ```tex
-\begin{columns}{}
-    \begin{column}{0.5\textwidth}
+\begin{columns}[onlytextwidth]
+    \begin{column}{0.47\textwidth}
         \justify
         Text of the left side!
     \end{column}
-    \begin{column}{0.5\textwidth}
+    \begin{column}{0.47\textwidth}
         \justify
         Text of the right side!
     \end{column}

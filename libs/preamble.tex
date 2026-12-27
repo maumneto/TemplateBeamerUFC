@@ -20,6 +20,8 @@
 % Package to create pseudo-code
 % For more detail of this package: http://linorg.usp.br/CTAN/macros/latex/contrib/algorithm2e/doc/algorithm2e.pdf
 \usepackage{algorithm2e}
+% Conditions in plain text, since \emph is red and bold in this template
+\SetArgSty{textnormal}
 % Package to insert code
 \usepackage{listings} 
 \usepackage{keyval}
@@ -27,6 +29,8 @@
 \usepackage[document]{ragged2e}
 % Package to manage the bibliography
 \usepackage[backend=biber, style=numeric, sorting=none]{biblatex}
+% Titles of the references in italic, for the same reason
+\AtBeginBibliography{\let\emph\textit}
 % Package to facilities quotations
 \usepackage{csquotes}
 % Package to use multicols
