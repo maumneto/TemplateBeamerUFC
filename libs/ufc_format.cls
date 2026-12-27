@@ -12,6 +12,9 @@
 % Default options come first, so the ones given in \documentclass prevail
 % (e.g. aspectratio=169, 12pt, handout).
 \PassOptionsToClass{compress, 10pt}{beamer}
+% shape of the slides: square (4:3, default) or widescreen (16:9)
+\DeclareOption{square}{\PassOptionsToClass{aspectratio=43}{beamer}}
+\DeclareOption{widescreen}{\PassOptionsToClass{aspectratio=169}{beamer}}
 \DeclareOption*{\PassOptionsToClass{\CurrentOption}{beamer}}
 \ProcessOptions\relax
 \LoadClass{beamer}

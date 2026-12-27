@@ -41,6 +41,24 @@ This template can be useful for the Federal University of Ceará (UFC) professor
 
 Some tips for using this template
 
+### Shape of the slides
+
+Choose the shape in the first line of `document.tex`:
+
+- Square (4:3), the default
+
+```tex
+\documentclass[square]{libs/ufc_format}
+```
+
+- Widescreen (16:9), for most of the current projectors and TVs
+
+```tex
+\documentclass[widescreen]{libs/ufc_format}
+```
+
+Other Beamer options can be used together, such as `[widescreen, 12pt]` or `[widescreen, handout]`.
+
 ### Blocks
 
 - Default Block
