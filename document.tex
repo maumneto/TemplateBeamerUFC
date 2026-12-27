@@ -5,6 +5,10 @@
 %%    e-mail: maumneto@ufc.br                                                    %%
 %%    linktree: https://linktr.ee/maumneto                                       %%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Beamer options can be used here, for example:
+%   \documentclass[aspectratio=169]{libs/ufc_format}  -> widescreen (16:9)
+%   \documentclass[12pt]{libs/ufc_format}             -> larger font
+%   \documentclass[handout]{libs/ufc_format}          -> to print, without the pauses
 \documentclass{libs/ufc_format}
 % Inserting the preamble file with the packages
 \input{libs/preamble.tex}
@@ -58,24 +62,24 @@
 \section{Seção I}
 \begin{frame}{Explicações}
     % itemize
-    Este é um template que pode ser utilizado para \nocite{Template_Beamer_UFC}:
+    Este é um template que pode ser utilizado para\nocite{Template_Beamer_UFC}:
     \begin{itemize}
         \item Apresentação de Trabalhos Acadêmicos
         \item Apresentação de Disciplinas
         \item Apresentações de Teses e Dissertações
     \end{itemize}
 
-    \vspace{0.4cm} % vertical space
+    \vspace{0.2cm} % vertical space
     
     % enumeration
-    Para utilizar este template corretamente é importante que:
+    Para utilizar este template corretamente, é importante:
     \begin{enumerate}
-        \item Tenha conhecimento mínimo sobre LaTeX
+        \item Ter conhecimento mínimo sobre LaTeX
         \item Ler os comentários no template (explicações)
         \item Ler o README.md (documentação)
     \end{enumerate}
 
-    \vspace{0.2cm}
+    \vspace{0.1cm}
 
     \example{Este é um texto de exemplo!} \emph{Texto de Ênfase!}
 \end{frame}
@@ -123,8 +127,8 @@
         \Output{r: float}
         \While{True}{
           r = x + y\;
-          \eIf{r >= 30}{
-           ``O valor de $r$ é maior ou iqual a 10.''\;
+          \eIf{r >= 10}{
+           ``O valor de $r$ é maior ou igual a 10.''\;
            break\;
            }{
            ``O valor de $r$ = '', r\;
@@ -167,7 +171,7 @@
         \end{column}
         \begin{column}{0.5\textwidth}
             \justify
-            Porém, o espaçamento deve ser proporcional entre as colunas para que estas colunas não entrem em coflito. O espaçamento é dado pelo segundo argumento do $\backslash$begin.
+            Porém, o espaçamento deve ser proporcional entre as colunas para que estas colunas não entrem em conflito. O espaçamento é dado pelo segundo argumento do $\backslash$begin.
         \end{column}
     \end{columns}    
 \end{frame}

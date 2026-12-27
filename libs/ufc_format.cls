@@ -9,11 +9,20 @@
 \ProvidesClass{libs/ufc_format}[15/12/2020 v1.0 ufc template beamer]
 
 \PassOptionsToPackage{svgnames}{xcolor} 
-\LoadClass[compress, 10pt]{beamer}
+% Default options come first, so the ones given in \documentclass prevail
+% (e.g. aspectratio=169, 12pt, handout).
+\PassOptionsToClass{compress, 10pt}{beamer}
+\DeclareOption*{\PassOptionsToClass{\CurrentOption}{beamer}}
+\ProcessOptions\relax
+\LoadClass{beamer}
 
 %% Putting the background image in the frames
 \usebackgroundtemplate{\includegraphics[width=1.7\paperwidth]{libs/logoUFCbackground.png}}
-\logo{\includegraphics[scale=0.1]{libs/emblemufc.pdf}\hspace{9.7cm} \vspace{-0.2cm}}
+% The logo is placed from the right margin (0.1cm), so the space after it depends on
+% the paper width. This keeps it in the left corner in any aspect ratio.
+\newsavebox{\ufc@logobox}
+\AtBeginDocument{\sbox{\ufc@logobox}{\includegraphics[scale=0.1]{libs/emblemufc.pdf}}}
+\logo{\usebox{\ufc@logobox}\hspace{\dimexpr\paperwidth-\wd\ufc@logobox-0.1cm-3.7pt\relax}}
 
 %% Packages Used
 \RequirePackage[utf8]{inputenc}
@@ -41,6 +50,8 @@
 \definecolor{white}{RGB}{255, 255, 255}
 \definecolor{red}{RGB}{215, 0, 0}
 \definecolor{green_ufc}{RGB}{0, 146, 62}
+% dark blue for texts over the yellow background
+\colorlet{dark_blue}{blue_theme!40!black}
 
 % style of the blocks ufc
 \beamerboxesdeclarecolorscheme{blockUFC}{blue_theme}{white}
@@ -56,14 +67,14 @@
 
 
 \setbeamercolor{section in head/foot}{bg=blue_theme, fg=white}
-\setbeamercolor{subsection in head/foot}{bg=yellow, fg=white}
+\setbeamercolor{subsection in head/foot}{bg=yellow, fg=dark_blue}
 \setbeamercolor{institute in head/foot}{bg=blue_theme, fg=white}
 \setbeamerfont{block title}{size={}}
 
 
 %% ---------- bottom fields ---------------------
 \setbeamercolor{author in head/foot}{bg=blue_theme, fg=white}
-\setbeamercolor{title in head/foot}{bg=yellow, fg=white}
+\setbeamercolor{title in head/foot}{bg=yellow, fg=dark_blue}
 \setbeamercolor{date in head/foot}{bg=blue_theme, fg=white}
 
 % footer style
@@ -90,9 +101,24 @@
 <all>
 
 % command of the example
-\renewcommand{\example}[1]{\textcolor{blue_theme}{\textbf{#1}}}
+% \example{...} highlights a text, and \begin{example}...\end{example} is still the
+% Beamer environment. Both accept overlays, such as \example<2>{...}.
+\let\ufc@exampleenv\example
+\newcommand<>{\ufc@exampletext}[1]{{\only#2{\color{blue_theme}\bfseries}#1}}
+\def\ufc@examplename{example}
+\protected\def\example{%
+  \ifx\@currenvir\ufc@examplename
+    \let\example\ufc@exampletext % inside the environment, \example is the command
+    \expandafter\ufc@exampleenv
+  \else
+    \expandafter\ufc@exampletext
+  \fi
+}
+% plain text in the PDF bookmarks when \example is used in a \section
+\pdfstringdefDisableCommands{\let\example\@firstofone}
 % command of the emphases 
-\renewcommand{\emph}[1]{\textcolor{red}{\textbf{#1}}}
+% (it accepts overlays, such as \emph<2>{...})
+\renewcommand<>{\emph}[1]{{\only#2{\color{red}\bfseries}#1}}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % create the blocks of the beamer template

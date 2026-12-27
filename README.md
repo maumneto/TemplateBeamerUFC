@@ -113,8 +113,8 @@ The following example shows how to create a pseudocode:
 
 ```tex
 \begin{algorithm}[H]
-    \SetAlgoLined #includes indentation
-    \LinesNumbered #includes lines number
+    \SetAlgoLined % includes indentation
+    \LinesNumbered % includes lines number
     \SetKwInOut{Input}{input}
     \SetKwInOut{Output}{output}
     \Input{write the input}

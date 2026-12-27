@@ -41,3 +41,15 @@
 ### Added
 - Added a CITATION.cff file [suggested by Joao Pedro Holanda - https://github.com/Joao-Pedro-P-Holanda]
 - Added the `.github/release.yml` file
+
+## [Unreleased]
+### Added
+- Beamer options (`aspectratio=169`, `12pt`, `handout`, ...) can be given in `\documentclass`
+- `\emph` and `\example` accept overlays, such as `\emph<2>{...}`
+
+### Fixed
+- Logo position in the footer in any aspect ratio
+- Accented characters in codes (`listings`) with pdfLaTeX
+- The `example` environment of Beamer works again
+- Contrast of the text over the yellow background in the footer
+- Mistakes in the example, in the DOI of `references.bib` and in the pseudocode of the README
