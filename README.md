@@ -238,6 +238,20 @@ To change the opacity of the background image, from 0 (hidden) to 1 (the default
 \renewcommand{\backgroundopacity}{0.2}
 ```
 
+## Versions
+
+Every push to `main` compiles all the examples and, without errors, creates a new version in [Releases](https://github.com/maumneto/TemplateBeamerUFC/releases), with the template (`templatebeamerufc.zip`) and the PDF of each example. The commits after the last version decide the number:
+
+| Commit message | Example | Version |
+| --- | --- | --- |
+| `feat!: ...`, or `BREAKING CHANGE: ...` in the body | `feat!: rename the class` | 1.4.0 -> 2.0.0 |
+| `feat: ...` | `feat: add a new block` | 1.4.0 -> 1.5.0 |
+| Any other | `fix: adjust the footer` | 1.4.0 -> 1.4.1 |
+
+- To see the next version before the push: `.github/next-version.sh`
+- To push without creating a version, put `[skip ci]` in the message of the last commit
+- Do not create the tags by hand, the workflow creates them
+
 ## Changelog
 
 [Changelog File](./CHANGELOG.md)
