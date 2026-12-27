@@ -6,7 +6,8 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{libs/ufc_format}[15/12/2020 v1.0 ufc template beamer]
+% the release workflow writes the date and the version here, from the git tag
+\ProvidesClass{libs/ufc_format}[2026/12/27 dev ufc template beamer]
 
 \PassOptionsToPackage{svgnames}{xcolor} 
 % Default options come first, so the ones given in \documentclass prevail

@@ -1,5 +1,7 @@
 # CHANGELOG
 
+The notes of the versions after 1.4.0 are in [Releases](https://github.com/maumneto/TemplateBeamerUFC/releases).
+
 ## [1.0.0] - 2021-01-04
 ### Added
 - It added the `libs` folder that have this files:
@@ -42,7 +44,7 @@
 - Added a CITATION.cff file [suggested by Joao Pedro Holanda - https://github.com/Joao-Pedro-P-Holanda]
 - Added the `.github/release.yml` file
 
-## [Unreleased]
+## [1.4.0] - 2026-12-27
 ### Added
 - Options `square` (4:3) and `widescreen` (16:9) to choose the shape of the slides
 - Type `aula`, with its own title slide, blocks for objectives, exercises and solutions that can be hidden, and the example `aula.tex`
