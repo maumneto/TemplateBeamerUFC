@@ -1,0 +1,62 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Example of a seminar. The other resources of the template are in document.tex %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% square -> 4:3, widescreen -> 16:9
+\documentclass[seminario, square]{libs/ufc_format}
+\input{libs/preamble.tex}
+\bibliography{references.bib}
+
+\title[Título do Seminário]{Título do Seminário}
+\subtitle{Subtítulo do Seminário}
+% [name shown in the footer]{members of the group}
+\author[Grupo 1]{Integrante Um, Integrante Dois,\\ Integrante Três, Integrante Quatro}
+\disciplina{Nome da Disciplina}
+\professor{Nome do Professor}
+\institute[UFC]{Nome do Departamento\\ Universidade Federal do Ceará}
+\date{\today}
+
+\begin{document}
+\input{libs/code_style}
+
+\begin{frame}[plain]{}
+    \maketitle
+\end{frame}
+
+\begin{frame}{Sumário}
+    \tableofcontents
+\end{frame}
+
+\section{Introdução}
+\begin{frame}{Introdução}
+    \begin{itemize}
+        \item Tema do seminário
+        \item Por que o tema é importante
+        \item O que será apresentado
+    \end{itemize}
+\end{frame}
+
+\section{Desenvolvimento}
+\begin{frame}{Desenvolvimento}
+    \begin{block}{Conceito Principal}
+        Explique aqui o conceito \cite{Template_Beamer_UFC}.
+    \end{block}
+
+    \begin{exampleblock}{Exemplo}
+        Mostre aqui um exemplo do conceito.
+    \end{exampleblock}
+\end{frame}
+
+\section{Conclusão}
+\begin{frame}{Conclusão}
+    \begin{itemize}
+        \item Principais pontos do seminário
+        \item Perguntas para a discussão com a turma
+    \end{itemize}
+\end{frame}
+
+\section*{Referências}
+\begin{frame}[allowframebreaks]{Referências}
+    \printbibliography[heading=none]
+\end{frame}
+
+\end{document}

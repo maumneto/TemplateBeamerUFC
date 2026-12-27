@@ -18,6 +18,7 @@
 % type of the presentation: each one is defined in libs/ufc_<type>.tex
 \newcommand{\ufc@type}{}
 \DeclareOption{aula}{\renewcommand{\ufc@type}{aula}}
+\DeclareOption{seminario}{\renewcommand{\ufc@type}{seminario}}
 \DeclareOption*{\PassOptionsToClass{\CurrentOption}{beamer}}
 \ProcessOptions\relax
 \LoadClass{beamer}

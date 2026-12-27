@@ -66,6 +66,7 @@ Choose the type together with the shape. Each type has an example file, ready to
 | Type | Example | Title slide |
 | --- | --- | --- |
 | `aula` | `aula.tex` | `\disciplina{}`, `\semestre{}` |
+| `seminario` | `seminario.tex` | `\disciplina{}`, `\professor{}`, and the members of the group in `\author{}` |
 
 ```tex
 \documentclass[aula, widescreen]{libs/ufc_format}
