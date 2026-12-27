@@ -17,7 +17,10 @@
 \LoadClass{beamer}
 
 %% Putting the background image in the frames
-\usebackgroundtemplate{\includegraphics[width=1.7\paperwidth]{libs/logoUFCbackground.png}}
+% opacity: 0 hides the image and 1 shows it as in the file
+\newcommand{\backgroundopacity}{0.35}
+\usebackgroundtemplate{\tikz\node[inner sep=0pt, opacity=\backgroundopacity]
+  {\includegraphics[width=1.7\paperwidth]{libs/logoUFCbackground.png}};}
 % The logo is placed from the right margin (0.1cm), so the space after it depends on
 % the paper width. This keeps it in the left corner in any aspect ratio.
 \newsavebox{\ufc@logobox}
@@ -33,6 +36,7 @@
 \RequirePackage[T1]{fontenc}
 \RequirePackage{helvet}
 \RequirePackage{pdfpages}
+\RequirePackage{tikz}
 \RequirePackage{tcolorbox}
 \RequirePackage{array}
 \RequirePackage{colortbl}

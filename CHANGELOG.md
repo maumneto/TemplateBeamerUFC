@@ -49,6 +49,7 @@
 
 ### Changed
 - Color palette extracted from the UFC coat of arms, also used in the codes
+- The background image is lighter, and `\backgroundopacity` sets its opacity
 
 ### Fixed
 - Logo position in the footer in any aspect ratio

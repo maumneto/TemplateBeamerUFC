@@ -191,6 +191,11 @@ To put the email
 \email{user@domain}
 ```
 
+To change the opacity of the background image, from 0 (hidden) to 1 (the default is 0.35)
+```tex
+\renewcommand{\backgroundopacity}{0.2}
+```
+
 ## Changelog
 
 [Changelog File](./CHANGELOG.md)
