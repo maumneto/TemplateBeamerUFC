@@ -9,13 +9,13 @@ cd "$repo"
 git init -q
 commit() { git -c user.name=test -c user.email=test@localhost -c commit.gpgsign=false commit -q --allow-empty -m "$1"; }
 check() {
-  result=$("$script" | sed -n 's/^next=//p')
+  result=$(bash "$script" | sed -n 's/^next=//p')
   [[ $result == "$1" ]] || { echo "expected $1, got $result" >&2; exit 1; }
 }
 
 commit "first"
 git tag v1.3; git tag v1.3.9; git tag v1.3.10 # v1.3 is ignored and 10 > 9
-if "$script" 2> /dev/null; then echo "released without new commits" >&2; exit 1; fi
+if bash "$script" 2> /dev/null; then echo "released without new commits" >&2; exit 1; fi
 commit "adjust text";                         check v1.3.11
 commit "fix: feat: is not at the start";      check v1.3.11
 commit "feat(aula): new block";               check v1.4.0

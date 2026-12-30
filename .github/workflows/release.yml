@@ -23,12 +23,12 @@ jobs:
           fetch-depth: 0 # all the commits and tags, to calculate the version
 
       - name: Test the version script
-        run: .github/test-next-version.sh
+        run: bash .github/test-next-version.sh
 
       - name: Calculate the version
         id: version
         run: |
-          .github/next-version.sh >> "$GITHUB_OUTPUT"
+          bash .github/next-version.sh >> "$GITHUB_OUTPUT"
           cat "$GITHUB_OUTPUT"
 
       - name: Write the version in the class
